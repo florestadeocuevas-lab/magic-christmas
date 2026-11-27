@@ -36,6 +36,7 @@
   --noche:#1B2131;
   --noche-2:#262D40;
   --cantera:#F1E9DC;
+  --cantera-barra:rgba(241,233,220,.88);
   --cantera-2:#E7DCCA;
   --papel:#FAF6EF;
   --rojo:#B01E2F;
@@ -47,9 +48,11 @@
   --linea:#D6CAB5;
   --linea-noche:#3A4258;
   --velo:rgba(27,33,49,.56);
-  --velo-control:rgba(27,33,49,.76);
+  --velo-control:rgba(27,33,49,.78);
   --sombra-esfera:rgba(27,33,49,.42);
   --toque:rgba(176,30,47,.16);
+  --mascara-solida:rgba(27,33,49,1);
+  --mascara-clara:rgba(27,33,49,0);
 
   --display:"Gloock", "Iowan Old Style", Georgia, serif;
   --texto:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -64,7 +67,8 @@
   --radio:10px;
   --gutter-l:max(16px, env(safe-area-inset-left, 0px));
   --gutter-r:max(16px, env(safe-area-inset-right, 0px));
-  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
 }
 *{box-sizing:border-box}
 html{
@@ -107,38 +111,43 @@ button,input,label,textarea{font:inherit;color:inherit;touch-action:manipulation
 .muestra b{color:var(--cantera);font-weight:600}
 
 /* barra */
-.barra{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:var(--cantera);border-bottom:1px solid var(--linea)}
+.barra{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:var(--cantera-barra);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--linea)}
 .barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding-block:var(--s-3)}
 .logo{display:inline-flex;align-items:center;gap:var(--s-3);text-decoration:none}
 .logo svg{width:36px;height:36px;flex:none}
 .logo span{font:400 22px/1 var(--display);white-space:nowrap}
 .nav{display:flex;align-items:center;gap:var(--s-5)}
 .nav a{text-decoration:none;font-weight:500;font-size:var(--t-small);white-space:nowrap;padding-block:var(--s-2)}
-.nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.lista-btn{display:inline-flex;align-items:center;gap:var(--s-2);border:1.5px solid var(--noche);background:transparent;border-radius:999px;padding:var(--s-2) var(--s-4);font-weight:600;font-size:var(--t-small);cursor:pointer;min-height:44px;white-space:nowrap;transition:background-color .15s var(--ease-out), color .15s var(--ease-out), transform .12s var(--ease-out)}
-.lista-btn:hover{background:var(--noche);color:var(--cantera)}
+.lista-btn{display:inline-flex;align-items:center;gap:var(--s-2);border:1.5px solid var(--noche);background:transparent;border-radius:999px;padding:var(--s-2) var(--s-4);font-weight:600;font-size:var(--t-small);cursor:pointer;min-height:44px;white-space:nowrap;transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out)}
+.lista-btn[data-activa]{background:var(--noche);color:var(--cantera)}
 .lista-btn:active{transform:scale(.97)}
-.cuenta{min-width:24px;height:24px;border-radius:999px;background:var(--rojo);color:var(--cantera);font-size:13px;display:inline-grid;place-items:center;padding:0 var(--s-1);font-variant-numeric:tabular-nums;transition:transform .2s var(--ease-out), background-color .15s}
+.cuenta{min-width:24px;height:24px;border-radius:999px;background:var(--rojo);color:var(--cantera);font-size:13px;display:inline-grid;place-items:center;padding:0 var(--s-1);font-variant-numeric:tabular-nums;transition:transform 200ms var(--ease-out), background-color 160ms}
 .cuenta[data-cero]{background:var(--cantera-2);color:var(--tinta-suave)}
-.lista-btn:hover .cuenta[data-cero]{background:var(--noche-2);color:var(--cantera)}
+@media (hover:hover) and (pointer:fine){
+  .nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  .lista-btn:hover{background:var(--noche);color:var(--cantera)}
+  .lista-btn:hover .cuenta[data-cero]{background:var(--noche-2);color:var(--cantera)}
+}
 @media (prefers-reduced-motion:no-preference){
-  .cuenta.salto{animation:pulso .26s var(--ease-out)}
+  .cuenta.salto{animation:pulso 240ms var(--ease-out)}
   @keyframes pulso{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
 }
 @media (max-width:720px){.nav a{display:none}.logo span{font-size:19px}}
 
 /* portada */
 .portada .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:var(--s-7);row-gap:var(--s-6);align-items:center;padding-block:var(--s-6) var(--s-7)}
-.portada h1{font-size:var(--t-hero);line-height:1.02;letter-spacing:-.01em}
+.portada h1{font-size:var(--t-hero);line-height:1.02;letter-spacing:-.015em}
 .portada .lede{font-size:19px;line-height:1.5;max-width:36ch;margin-top:var(--s-5);color:var(--tinta-suave)}
 .acciones{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-6)}
-.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:var(--s-2);min-height:48px;padding:var(--s-3) var(--s-5);border-radius:999px;font:600 16px/1 var(--texto);text-decoration:none;cursor:pointer;border:0;transition:transform .12s var(--ease-out), background-color .15s var(--ease-out)}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:var(--s-2);min-height:48px;padding:var(--s-3) var(--s-5);border-radius:999px;font:600 16px/1 var(--texto);text-decoration:none;cursor:pointer;border:0;transition:transform 140ms var(--ease-out), background-color 160ms var(--ease-out)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .btn-rojo{background:var(--rojo);color:var(--cantera)}
-.btn-rojo:hover{background:var(--rojo-hondo)}
 .btn-borde{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--noche)}
-.btn-borde:hover{background:var(--cantera-2)}
+@media (hover:hover) and (pointer:fine){
+  .btn-rojo:hover{background:var(--rojo-hondo)}
+  .btn-borde:hover{background:var(--cantera-2)}
+}
 
 .aparador{position:relative;justify-self:center;width:min(100%, 408px)}
 .arco{position:relative;border-radius:999px 999px 0 0;overflow:clip;background:var(--noche);border:14px solid var(--noche);border-bottom-width:0;aspect-ratio:3/4}
@@ -149,10 +158,10 @@ button,input,label,textarea{font:inherit;color:inherit;touch-action:manipulation
   .pendulo{animation:columpio 2.4s var(--ease-out) .25s both}
   @keyframes columpio{0%{transform:rotate(14deg)}22%{transform:rotate(-9deg)}44%{transform:rotate(5deg)}66%{transform:rotate(-2.5deg)}84%{transform:rotate(1deg)}100%{transform:rotate(0)}}
 }
-.pausa-video{position:absolute;right:var(--s-3);bottom:var(--s-3);z-index:3;width:44px;height:44px;border-radius:999px;border:0;background:var(--velo-control);color:var(--cantera);display:inline-grid;place-items:center;cursor:pointer;transition:background-color .15s var(--ease-out), transform .12s var(--ease-out)}
-.pausa-video:hover{background:var(--noche)}
+.pausa-video{position:absolute;right:var(--s-3);bottom:var(--s-3);z-index:3;width:44px;height:44px;border-radius:999px;border:0;background:var(--velo-control);color:var(--cantera);display:inline-grid;place-items:center;cursor:pointer;transition:background-color 150ms var(--ease-out), transform 140ms var(--ease-out)}
 .pausa-video:active{transform:scale(.95)}
 .pausa-video svg{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){.pausa-video:hover{background:var(--noche)}}
 .pie-foto{margin-top:var(--s-3);font-size:14px;color:var(--tinta-suave);text-align:center}
 @media (max-width:860px){
   .portada .wrap{grid-template-columns:minmax(0,1fr);row-gap:var(--s-6);padding-block:var(--s-6) var(--s-7)}
@@ -166,30 +175,33 @@ button,input,label,textarea{font:inherit;color:inherit;touch-action:manipulation
 .cabeza h2{font-size:var(--t-section);line-height:1.02}
 .cabeza p{max-width:46ch;color:var(--tinta-suave)}
 .filtros{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-6)}
-.chip{min-height:44px;padding:var(--s-2) var(--s-4);border-radius:999px;border:1.5px solid var(--linea);background:var(--papel);font-weight:500;font-size:var(--t-small);cursor:pointer;white-space:nowrap;transition:border-color .15s var(--ease-out), background-color .15s var(--ease-out), color .15s var(--ease-out)}
-.chip:hover{border-color:var(--noche)}
+.chip{min-height:44px;padding:var(--s-2) var(--s-4);border-radius:999px;border:1.5px solid var(--linea);background:var(--papel);font-weight:500;font-size:var(--t-small);cursor:pointer;white-space:nowrap;transition:border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 140ms var(--ease-out)}
+.chip:active{transform:scale(.97)}
 .chip[aria-pressed="true"]{background:var(--noche);border-color:var(--noche);color:var(--cantera)}
 .chip .n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:var(--s-2)}
+@media (hover:hover) and (pointer:fine){.chip:hover{border-color:var(--noche)}}
 .rejilla{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:var(--s-7) var(--s-5);margin-top:var(--s-7)}
 @media (max-width:1080px){.rejilla{grid-template-columns:repeat(3, minmax(0, 1fr))}}
 @media (max-width:780px){.rejilla{grid-template-columns:repeat(2, minmax(0, 1fr));gap:var(--s-6) var(--s-4)}}
 .pieza{display:flex;flex-direction:column;min-width:0}
-.pieza .foto{all:unset;cursor:zoom-in;display:block;position:relative;width:100%;border-radius:999px 999px var(--radio) var(--radio);overflow:clip;aspect-ratio:4/5;background:var(--cantera-2);transition:box-shadow .16s var(--ease-out)}
+.pieza .foto{all:unset;cursor:zoom-in;display:block;position:relative;width:100%;border-radius:999px 999px var(--radio) var(--radio);overflow:clip;aspect-ratio:4/5;background:var(--cantera-2);transition:box-shadow 160ms var(--ease-out), transform 140ms var(--ease-out)}
+.pieza .foto:active{transform:scale(.985)}
 .pieza .foto:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 .pieza .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media (hover:hover){.pieza .foto:hover{box-shadow:0 0 0 2px var(--noche)}}
+@media (hover:hover) and (pointer:fine){.pieza .foto:hover{box-shadow:0 0 0 2px var(--noche)}}
 .pieza h3{font-size:var(--t-title);line-height:1.15;margin-top:var(--s-4)}
 .pieza p{font-size:var(--t-small);color:var(--tinta-suave);margin-top:var(--s-2);line-height:1.45}
 .pieza .agregar{margin-top:auto;padding-top:var(--s-4)}
-.agregar-btn{width:100%;min-height:46px;border-radius:999px;border:1.5px solid var(--noche);background:transparent;font-weight:600;font-size:var(--t-small);cursor:pointer;white-space:nowrap;transition:transform .12s var(--ease-out), background-color .15s var(--ease-out), color .15s var(--ease-out)}
-.agregar-btn:hover{background:var(--noche);color:var(--cantera)}
+.agregar-btn{width:100%;min-height:46px;border-radius:999px;border:1.5px solid var(--noche);background:transparent;font-weight:600;font-size:var(--t-small);cursor:pointer;white-space:nowrap;transition:transform 140ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out)}
 .agregar-btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.agregar-btn:hover{background:var(--noche);color:var(--cantera)}}
 .paso{display:flex;align-items:center;justify-content:space-between;min-height:46px;border-radius:999px;background:var(--noche);color:var(--cantera);padding:0 var(--s-1)}
-.paso button{width:40px;height:40px;border-radius:999px;border:0;background:transparent;color:var(--cantera);font-size:22px;line-height:1;cursor:pointer;display:inline-grid;place-items:center;transition:background-color .12s}
-.paso button:hover{background:var(--noche-2)}
+.paso button{width:40px;height:40px;border-radius:999px;border:0;background:transparent;color:var(--cantera);font-size:22px;line-height:1;cursor:pointer;display:inline-grid;place-items:center;transition:background-color 120ms, transform 120ms var(--ease-out)}
+.paso button:active{transform:scale(.92)}
+@media (hover:hover) and (pointer:fine){.paso button:hover{background:var(--noche-2)}}
 .paso output{font-weight:600;font-size:var(--t-small);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:600px){
-  .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gutter-l));margin-right:calc(-1 * var(--gutter-r));padding:0 var(--gutter-r) var(--s-1) var(--gutter-l)}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gutter-l));margin-right:calc(-1 * var(--gutter-r));padding:0 var(--s-6) var(--s-1) var(--gutter-l);mask-image:linear-gradient(to right, var(--mascara-solida) 0, var(--mascara-solida) calc(100% - 28px), var(--mascara-clara) 100%);-webkit-mask-image:linear-gradient(to right, var(--mascara-solida) 0, var(--mascara-solida) calc(100% - 28px), var(--mascara-clara) 100%)}
   .filtros::-webkit-scrollbar{display:none}
   .chip{flex:none}
   .rejilla{gap:var(--s-6) var(--s-3)}
@@ -209,6 +221,10 @@ button,input,label,textarea{font:inherit;color:inherit;touch-action:manipulation
 .pasos li::before{content:counter(p);font:400 44px/1 var(--display);color:var(--rojo);display:block;margin-bottom:var(--s-3);font-variant-numeric:tabular-nums}
 .pasos b{display:block;font-size:var(--t-title);font-weight:600;margin-bottom:var(--s-2)}
 .pasos span{color:var(--tinta-suave)}
+.apartar-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5);margin-top:var(--s-7)}
+.enlace-duda{all:unset;cursor:pointer;font-weight:600;font-size:var(--t-small);text-decoration:underline;text-underline-offset:4px;padding-block:var(--s-2);white-space:nowrap}
+.enlace-duda:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.enlace-duda:hover{color:var(--rojo)}}
 @media (max-width:760px){
   .apartar .wrap{padding-block:var(--s-8)}
   .pasos{grid-template-columns:minmax(0,1fr)}
@@ -226,9 +242,9 @@ button,input,label,textarea{font:inherit;color:inherit;touch-action:manipulation
 .ruta video{cursor:pointer}
 .tramos{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--linea-noche)}
 .tramos li{border-bottom:1px solid var(--linea-noche)}
-.tramo{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--s-3);align-items:baseline;padding:var(--s-4) var(--s-3);cursor:pointer;border-radius:6px;transition:background-color .15s var(--ease-out)}
-.tramo:hover{background:var(--noche-2)}
+.tramo{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--s-3);align-items:baseline;padding:var(--s-4) var(--s-3);cursor:pointer;border-radius:6px;transition:background-color 150ms var(--ease-out)}
 .tramo:focus-visible{outline:3px solid var(--oro);outline-offset:-3px}
+@media (hover:hover) and (pointer:fine){.tramo:hover{background:var(--noche-2)}}
 .tramo .seg{font-variant-numeric:tabular-nums;color:var(--sobre-noche);font-size:14px;white-space:nowrap}
 .tramo b{font-weight:600;font-size:18px;display:block}
 .tramo small{display:block;color:var(--sobre-noche);font-size:var(--t-small);margin-top:var(--s-1)}
@@ -236,7 +252,7 @@ button,input,label,textarea{font:inherit;color:inherit;touch-action:manipulation
 .tramo[aria-current="step"] b,.tramo[aria-current="step"] .seg{color:var(--oro)}
 .mapa{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin-top:var(--s-6)}
 .btn-cantera{background:var(--cantera);color:var(--noche)}
-.btn-cantera:hover{background:var(--cantera-2)}
+@media (hover:hover) and (pointer:fine){.btn-cantera:hover{background:var(--cantera-2)}}
 .mapa p{font-size:14px;color:var(--sobre-noche);max-width:34ch}
 @media (max-width:900px){
   .llegar .wrap{grid-template-columns:minmax(0,1fr);padding-block:var(--s-8)}
@@ -251,8 +267,8 @@ button,input,label,textarea{font:inherit;color:inherit;touch-action:manipulation
 .pie .logo span{font-size:28px}
 .pie-enlaces{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);align-items:center}
 .pie-enlaces a,.pie-enlaces button{all:unset;cursor:pointer;font-size:var(--t-small);font-weight:500;padding-block:var(--s-1);white-space:nowrap}
-.pie-enlaces a:hover,.pie-enlaces button:hover{text-decoration:underline;text-underline-offset:4px}
 .pie-enlaces a:focus-visible,.pie-enlaces button:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.pie-enlaces a:hover,.pie-enlaces button:hover{text-decoration:underline;text-underline-offset:4px}}
 .pie p{font-size:var(--t-small);color:var(--tinta-suave);max-width:46ch;margin-top:var(--s-3)}
 
 /* barra inferior móvil */
@@ -267,24 +283,31 @@ dialog::backdrop{background:var(--velo)}
 .hoja{margin:0 0 0 auto;height:100%;max-height:100%;width:min(100%, 460px);flex-direction:column}
 .hoja[open]{display:flex}
 @media (prefers-reduced-motion:no-preference){
-  .hoja[open]{animation:entra .24s var(--ease-out)}
-  @keyframes entra{from{transform:translateX(20px);opacity:.6}to{transform:none;opacity:1}}
+  dialog[open]::backdrop{animation:velo 200ms var(--ease-out)}
+  @keyframes velo{from{opacity:0}to{opacity:1}}
+  .hoja[open]{animation:entra 260ms var(--ease-drawer)}
+  @keyframes entra{from{transform:translateX(36px);opacity:.4}to{transform:none;opacity:1}}
+  .visor[open]{animation:zoom 220ms var(--ease-out)}
+  @keyframes zoom{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
 }
 @media (max-width:620px){
   .hoja{margin:auto 0 0;width:100%;max-width:100%;height:auto;max-height:92dvh;border-radius:16px 16px 0 0}
   @media (prefers-reduced-motion:no-preference){
-    .hoja[open]{animation:sube .24s var(--ease-out)}
-    @keyframes sube{from{transform:translateY(28px);opacity:.6}to{transform:none;opacity:1}}
+    .hoja[open]{animation:sube 260ms var(--ease-drawer)}
+    @keyframes sube{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
   }
 }
 .hoja header{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);padding:var(--s-5) var(--s-5) var(--s-4);border-bottom:1px solid var(--linea)}
-.hoja-titulo{display:flex;align-items:baseline;gap:var(--s-3);min-width:0}
+.hoja-titulo{display:grid;gap:var(--s-1);min-width:0}
+.hoja-fila{display:flex;align-items:baseline;gap:var(--s-3)}
 .hoja h2{font-size:30px}
+.hoja-sub{font-size:14px;color:var(--tinta-suave);font-variant-numeric:tabular-nums}
 .vaciar-btn{all:unset;cursor:pointer;font-size:14px;color:var(--tinta-suave);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.vaciar-btn:hover{color:var(--rojo)}
 .vaciar-btn:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
-.cerrar{width:44px;height:44px;border-radius:999px;border:0;background:var(--cantera-2);cursor:pointer;display:inline-grid;place-items:center;flex:none;transition:background-color .15s}
-.cerrar:hover{background:var(--linea)}
+@media (hover:hover) and (pointer:fine){.vaciar-btn:hover{color:var(--rojo)}}
+.cerrar{width:44px;height:44px;border-radius:999px;border:0;background:var(--cantera-2);cursor:pointer;display:inline-grid;place-items:center;flex:none;transition:background-color 150ms, transform 140ms var(--ease-out)}
+.cerrar:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.cerrar:hover{background:var(--linea)}}
 .cerrar svg{width:18px;height:18px}
 .hoja .cuerpo{padding:var(--s-5);overflow:auto;overscroll-behavior:contain;flex:1;display:flex;flex-direction:column;gap:var(--s-5)}
 .deshacer{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);background:var(--cantera);border:1px solid var(--linea);border-radius:8px;padding:var(--s-3) var(--s-4);font-size:14px}
@@ -297,8 +320,8 @@ dialog::backdrop{background:var(--velo)}
 .renglon img{width:64px;height:76px;object-fit:cover;border-radius:999px 999px 6px 6px;background:var(--cantera-2)}
 .renglon b{font-weight:600;display:block;line-height:1.25}
 .renglon .quitar{all:unset;cursor:pointer;font-size:14px;color:var(--tinta-suave);text-decoration:underline;text-underline-offset:3px;margin-top:var(--s-1);display:inline-block}
-.renglon .quitar:hover{color:var(--rojo)}
 .renglon .quitar:focus-visible{outline:3px solid var(--oro);outline-offset:2px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.renglon .quitar:hover{color:var(--rojo)}}
 .renglon .paso{min-height:40px;width:120px}
 .renglon .paso button{width:36px;height:36px}
 .vacia{color:var(--tinta-suave)}
@@ -307,12 +330,11 @@ dialog::backdrop{background:var(--velo)}
 .formulario{display:grid;gap:var(--s-4)}
 .formulario[hidden]{display:none}
 .campo label,.campo legend{display:block;font-weight:600;font-size:var(--t-small);margin-bottom:var(--s-2)}
-.campo input[type=text],.campo textarea{width:100%;font:inherit;font-size:16px;padding:var(--s-3);border:1.5px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--tinta)}
-.campo input[type=text]:focus-visible,.campo textarea:focus-visible{border-color:var(--noche);outline:3px solid var(--oro);outline-offset:1px}
-.campo textarea{min-height:76px;resize:vertical}
+.campo textarea{width:100%;font:inherit;font-size:16px;padding:var(--s-3);border:1.5px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--tinta);min-height:72px;resize:vertical}
+.campo textarea:focus-visible{border-color:var(--noche);outline:3px solid var(--oro);outline-offset:1px}
 fieldset.campo{border:0;margin:0;padding:0}
 .opciones{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-.opciones label{display:flex;align-items:center;gap:var(--s-2);font-weight:500;font-size:var(--t-small);margin:0;border:1.5px solid var(--linea);border-radius:999px;padding:var(--s-2) var(--s-4);min-height:44px;cursor:pointer;transition:border-color .15s, background-color .15s}
+.opciones label{display:flex;align-items:center;gap:var(--s-2);font-weight:500;font-size:var(--t-small);margin:0;border:1.5px solid var(--linea);border-radius:999px;padding:var(--s-2) var(--s-4);min-height:44px;cursor:pointer;transition:border-color 150ms, background-color 150ms}
 .opciones input{accent-color:var(--noche);margin:0}
 .opciones label:has(input:checked){border-color:var(--noche);background:var(--cantera)}
 .hoja footer{padding:var(--s-4) var(--s-5) calc(var(--s-5) + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--linea);display:grid;gap:var(--s-3)}
@@ -320,6 +342,9 @@ fieldset.campo{border:0;margin:0;padding:0}
 .nota-muestra{background:var(--cantera);border:1px solid var(--linea);border-radius:10px;padding:var(--s-4);font-size:var(--t-small);display:grid;gap:var(--s-3)}
 .nota-muestra[hidden]{display:none}
 .nota-muestra pre{margin:0;white-space:pre-wrap;font:400 15px/1.5 var(--texto);background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:var(--s-3);max-height:220px;overflow:auto}
+.cierre-ok{background:var(--cantera);border:1px solid var(--linea);border-radius:10px;padding:var(--s-4);font-size:14px;color:var(--tinta);display:grid;gap:var(--s-2)}
+.cierre-ok[hidden]{display:none}
+.cierre-ok a{font-weight:600;text-decoration:underline;text-underline-offset:3px;width:fit-content}
 .ayuda{font-size:14px;color:var(--tinta-suave);text-align:center;min-height:1lh}
 
 /* visor de foto */
@@ -333,15 +358,34 @@ fieldset.campo{border:0;margin:0;padding:0}
 .visor h2{font-size:34px;line-height:1.06}
 .visor p{color:var(--tinta-suave)}
 .visor .precio{font-size:14px}
+.visor-acciones{display:grid;gap:var(--s-3);justify-items:center}
+.visor-acciones > div{width:100%}
+.visor .agregar-btn{background:var(--rojo);border-color:var(--rojo);color:var(--cantera)}
+@media (hover:hover) and (pointer:fine){.visor .agregar-btn:hover{background:var(--rojo-hondo);border-color:var(--rojo-hondo)}}
+.visor-wa{all:unset;cursor:pointer;font-weight:600;font-size:14px;color:var(--tinta);text-decoration:underline;text-underline-offset:4px;padding:var(--s-2) var(--s-3);border-radius:4px;text-align:center}
+.visor-wa:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.visor-wa:hover{color:var(--rojo)}}
 .visor-nav{margin-top:auto;padding-top:var(--s-4);border-top:1px solid var(--linea);display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
-.visor-nav button{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:var(--s-2) var(--s-3);border-radius:999px;border:1.5px solid var(--linea);background:transparent;font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap;transition:border-color .15s, background-color .15s}
-.visor-nav button:hover{border-color:var(--noche);background:var(--cantera)}
+.visor-nav button{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:var(--s-2) var(--s-3);border-radius:999px;border:1.5px solid var(--linea);background:transparent;font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap;transition:border-color 150ms, background-color 150ms, transform 140ms var(--ease-out)}
+.visor-nav button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.visor-nav button:hover{border-color:var(--noche);background:var(--cantera)}}
 .visor-nav svg{width:16px;height:16px;flex:none}
 @media (max-width:660px){
   .visor[open]{grid-template-columns:minmax(0,1fr);overflow:auto}
-  .visor .grande img{max-height:52dvh}
+  .visor .grande img{max-height:50dvh}
   .visor .info{padding:var(--s-5)}
   .visor h2{font-size:28px}
+}
+
+/* accesibilidad de contraste y transparencia */
+@media (prefers-reduced-transparency:reduce){
+  .barra{background:var(--cantera);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .pausa-video{background:var(--noche)}
+}
+@media (prefers-contrast:more){
+  .barra{background:var(--cantera);border-bottom-color:var(--noche)}
+  .chip,.campo textarea,.opciones label,.visor-nav button{border-color:var(--noche)}
+  .pausa-video{background:var(--noche);box-shadow:inset 0 0 0 2px var(--cantera)}
 }
 </style>
 </head>
@@ -374,7 +418,7 @@ fieldset.campo{border:0;margin:0;padding:0}
     <nav class="nav" aria-label="Secciones">
       <a href="#catalogo">Catálogo</a>
       <a href="#como-llegar">Cómo llegar</a>
-      <button class="lista-btn" type="button" data-abrir-lista>Mi lista <span class="cuenta" data-cuenta data-cero aria-live="polite">0</span></button>
+      <button class="lista-btn" type="button" data-abrir-lista="nav">Mi lista <span class="cuenta" data-cuenta data-cero aria-live="polite">0</span></button>
     </nav>
   </div>
 </header>
@@ -414,7 +458,7 @@ fieldset.campo{border:0;margin:0;padding:0}
     <div class="wrap">
       <div class="cabeza">
         <h2 id="t-catalogo">Catálogo de Navidad</h2>
-        <p>El precio cambia según el tamaño y el modelo. Agrega lo que te guste a tu lista y te pasamos los precios por WhatsApp.</p>
+        <p>El precio cambia según el tamaño y el modelo. Agrega lo que te guste a tu lista o toca una foto para preguntar por esa pieza.</p>
       </div>
       <div class="filtros" role="group" aria-label="Filtrar el catálogo" data-filtros></div>
       <div class="rejilla" data-rejilla aria-live="polite"></div>
@@ -429,6 +473,10 @@ fieldset.campo{border:0;margin:0;padding:0}
         <li><b>Mándala por WhatsApp</b><span>Te contestamos con precios, tamaños y lo que hay en existencia.</span></li>
         <li><b>Recógela en la tienda</b><span>A un paso de la plaza de Jocotepec. Si necesitas envío, pregúntanos en el mismo mensaje.</span></li>
       </ol>
+      <div class="apartar-cta">
+        <a class="btn btn-rojo" href="#catalogo" data-apartar-cta>Elegir piezas del catálogo</a>
+        <button class="enlace-duda" type="button" data-duda-general>¿Buscas algo más? Escríbenos por WhatsApp</button>
+      </div>
     </div>
   </section>
 
@@ -452,7 +500,7 @@ fieldset.campo{border:0;margin:0;padding:0}
           <li><button class="tramo" type="button" data-t="25.3"><span class="seg">0:25</span><span><b>Llegaste</b><small>Los Santas te esperan en la puerta.</small></span></button></li>
         </ul>
         <div class="mapa">
-          <a class="btn btn-cantera" href="https://www.google.com/maps/search/?api=1&query=Jard%C3%ADn+Principal+Jocotepec+Jalisco" target="_blank" rel="noopener">Abrir el jardín en Google Maps</a>
+          <a class="btn btn-cantera" href="https://www.google.com/maps/search/?api=1&query=Jard%C3%ADn+Principal+Jocotepec+Jalisco" target="_blank" rel="noopener" data-maps-click>Abrir el jardín en Google Maps</a>
           <p>La dirección exacta y el horario se agregan al confirmarlos con la tienda.</p>
         </div>
       </div>
@@ -469,21 +517,24 @@ fieldset.campo{border:0;margin:0;padding:0}
     <nav class="pie-enlaces" aria-label="Enlaces del pie">
       <a href="#catalogo">Catálogo</a>
       <a href="#como-llegar">Cómo llegar</a>
-      <button type="button" data-abrir-lista>Mi lista</button>
+      <button type="button" data-abrir-lista="footer">Mi lista</button>
     </nav>
   </div>
 </footer>
 
 <div class="flotante" data-flotante>
   <span data-flotante-texto>Mi lista</span>
-  <button class="btn btn-rojo" type="button" data-abrir-lista>Ver mi lista</button>
+  <button class="btn btn-rojo" type="button" data-abrir-lista="mobile_bar">Pedir precios</button>
 </div>
 
 <dialog class="hoja" data-hoja aria-labelledby="t-lista">
   <header>
     <div class="hoja-titulo">
-      <h2 id="t-lista">Mi lista</h2>
-      <button class="vaciar-btn" type="button" data-vaciar hidden>Vaciar lista</button>
+      <div class="hoja-fila">
+        <h2 id="t-lista">Mi lista</h2>
+        <button class="vaciar-btn" type="button" data-vaciar hidden>Vaciar lista</button>
+      </div>
+      <span class="hoja-sub" data-hoja-sub></span>
     </div>
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg aria-hidden="true"><use href="#ic-cerrar"/></svg></button>
   </header>
@@ -495,10 +546,6 @@ fieldset.campo{border:0;margin:0;padding:0}
     <ul class="renglones" data-renglones></ul>
     <div class="vacia" data-vacia><b>Todavía no agregas nada.</b>Toca «Agregar a mi lista» en las piezas del catálogo y aquí aparecen.</div>
     <form class="formulario" data-form novalidate>
-      <div class="campo">
-        <label for="nombre">Tu nombre (opcional)</label>
-        <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Para saber a quién apartarle…">
-      </div>
       <fieldset class="campo">
         <legend>Entrega</legend>
         <div class="opciones">
@@ -507,14 +554,19 @@ fieldset.campo{border:0;margin:0;padding:0}
         </div>
       </fieldset>
       <div class="campo">
-        <label for="nota">Nota (opcional)</label>
+        <label for="nota">Nota opcional (tamaño, color o duda)</label>
         <textarea id="nota" name="nota" placeholder="Por ejemplo: el árbol en 2 metros, o esferas doradas…"></textarea>
       </div>
     </form>
     <div class="nota-muestra" data-muestra hidden>
-      <span>Esta es la versión de muestra: todavía no tenemos el WhatsApp de la tienda. Así llegaría tu mensaje:</span>
+      <span data-muestra-aviso>Esta es la versión de muestra: todavía no tenemos el WhatsApp de la tienda. Así llegaría tu mensaje:</span>
       <pre data-mensaje></pre>
       <button class="btn btn-borde" type="button" data-copiar>Copiar mensaje</button>
+    </div>
+    <div class="cierre-ok" data-cierre-ok role="status" aria-live="polite" hidden>
+      <b>Tu lista quedó guardada aquí.</b>
+      <span>Si quieres visitarnos en persona, puedes ver el camino desde la plaza sin perder lo que elegiste.</span>
+      <a href="#como-llegar" data-ir-llegar>Ver cómo llegar desde la plaza</a>
     </div>
   </div>
   <footer>
@@ -533,7 +585,10 @@ fieldset.campo{border:0;margin:0;padding:0}
     <h2 id="v-titulo" data-v-titulo></h2>
     <p data-v-texto></p>
     <p class="precio">Precio: pregúntanos por WhatsApp.</p>
-    <div data-v-agregar></div>
+    <div class="visor-acciones">
+      <div data-v-agregar></div>
+      <button class="visor-wa" type="button" data-v-wa>Preguntar solo por esta pieza en WhatsApp</button>
+    </div>
     <div class="visor-nav">
       <button type="button" data-v-prev aria-label="Pieza anterior"><svg aria-hidden="true"><use href="#ic-izq"/></svg>Anterior</button>
       <button type="button" data-v-next aria-label="Pieza siguiente">Siguiente<svg aria-hidden="true"><use href="#ic-der"/></svg></button>
@@ -543,8 +598,11 @@ fieldset.campo{border:0;margin:0;padding:0}
 
 <script>
 (() => {
-  // Número de WhatsApp de la tienda: 52 + 10 dígitos. Vacío = versión de muestra.
+  // Configuración de producción:
+  // WHATSAPP: 52 + 10 dígitos (ej. "523312345678"). Vacío = versión de muestra.
   const WHATSAPP = "";
+  // ANALYTICS_ENDPOINT: opcional, URL propia para recibir eventos anónimos vía sendBeacon (sin PII).
+  const ANALYTICS_ENDPOINT = "";
 
   const CATS = [
     {id:"todo", nombre:"Todo"},
@@ -575,6 +633,29 @@ fieldset.campo{border:0;margin:0;padding:0}
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const sinMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // telemetría anónima sin cookies ni PII (lista para endpoint propio o dataLayer)
+  const utm = (() => {
+    try {
+      const p = new URLSearchParams(location.search);
+      const out = {};
+      for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+        const v = p.get(k);
+        if (v && v.length <= 64) out[k] = v;
+      }
+      return out;
+    } catch(e) { return {}; }
+  })();
+  function track(event, props = {}){
+    const payload = { event, path: location.pathname, ...utm, ...props };
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push(payload);
+    if (ANALYTICS_ENDPOINT && navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon(ANALYTICS_ENDPOINT, new Blob([JSON.stringify(payload)], { type: "application/json" }));
+      } catch(e) {}
+    }
+  }
+  window.mcTrack = track;
 
   // estado
   let lista = {};
@@ -622,6 +703,7 @@ fieldset.campo{border:0;margin:0;padding:0}
         if (filtro === "todo") u.searchParams.delete("cat"); else u.searchParams.set("cat", filtro);
         history.replaceState(null, "", u.pathname + u.search + u.hash);
       } catch(e) {}
+      track("catalog_filter", { cat: filtro });
     }
     pintarRejilla();
   }
@@ -687,6 +769,7 @@ fieldset.campo{border:0;margin:0;padding:0}
     if (n) lista[id] = n; else delete lista[id];
     ocultarDeshacer();
     guardar(); pintarControl(id); pintarCuenta(total() > prev); if (hoja.open) pintarLista();
+    if (d > 0 && porId[id]) track("list_add", { id, cat: porId[id].cat, total_items: total() });
     if (foco) {
       const scope = foco.closest("dialog") || rejilla.querySelector(`[data-pieza="${id}"]`);
       const sel = n ? (d > 0 ? `[data-mas="${id}"]` : `[data-menos="${id}"]`) : `[data-mas="${id}"]`;
@@ -694,8 +777,10 @@ fieldset.campo{border:0;margin:0;padding:0}
     }
   }
 
-  // cuenta
+  // cuenta + CTAs dependientes del estado
   const flotante = $("[data-flotante]");
+  const navListaBtn = $(".lista-btn");
+  const apartarCta = $("[data-apartar-cta]");
   function pintarCuenta(animar = false){
     const n = total();
     $$("[data-cuenta]").forEach(el => {
@@ -707,20 +792,53 @@ fieldset.campo{border:0;margin:0;padding:0}
         el.classList.add("salto");
       }
     });
+    navListaBtn.toggleAttribute("data-activa", n > 0);
     flotante.classList.toggle("activa", n > 0);
     document.body.classList.toggle("con-lista", n > 0);
-    $("[data-flotante-texto]").textContent = "Mi lista: " + piezas(n);
+    $("[data-flotante-texto]").textContent = piezas(n) + " en tu lista";
+    if (n > 0) {
+      apartarCta.textContent = `Enviar lista (${piezas(n)}) por WhatsApp`;
+      apartarCta.setAttribute("href", "#inicio");
+      apartarCta.dataset.abrirDesdeApartar = "1";
+    } else {
+      apartarCta.textContent = "Elegir piezas del catálogo";
+      apartarCta.setAttribute("href", "#catalogo");
+      delete apartarCta.dataset.abrirDesdeApartar;
+    }
   }
+  apartarCta.addEventListener("click", e => {
+    if (apartarCta.dataset.abrirDesdeApartar) {
+      e.preventDefault();
+      abrirLista(apartarCta, "apartar");
+    }
+  });
 
-  // hoja de la lista
+  // envío WhatsApp (o muestra en modo demo) — cero PII en parámetro text=
   const hoja = $("[data-hoja]");
   const form = $("[data-form]");
   const vaciarBtn = $("[data-vaciar]");
+  const cierreOk = $("[data-cierre-ok]");
 
-  // restaurar borrador de formulario
+  function despacharWhatsApp(texto, meta){
+    track("whatsapp_click", meta);
+    if (WHATSAPP) {
+      const a = document.createElement("a");
+      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+      a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+      if (hoja.open) cierreOk.hidden = false;
+      return;
+    }
+    if (visor.open) visor.close();
+    if (!hoja.open) abrirLista(document.activeElement, meta.location || "demo");
+    const m = $("[data-muestra]");
+    m.hidden = false;
+    $("[data-mensaje]").textContent = texto;
+    m.scrollIntoView({block:"nearest", behavior: sinMovimiento() ? "auto" : "smooth"});
+  }
+
+  // restaurar borrador de entrega y nota (sin PII)
   try {
     const datos = JSON.parse(localStorage.getItem("cdf-datos") || "{}");
-    if (datos.nombre) form.nombre.value = datos.nombre;
     if (datos.nota) form.nota.value = datos.nota;
     if (datos.entrega) {
       const r = form.querySelector(`input[name=entrega][value="${CSS.escape(datos.entrega)}"]`);
@@ -730,49 +848,56 @@ fieldset.campo{border:0;margin:0;padding:0}
   const guardarDatos = () => {
     try {
       const entrega = (form.querySelector("input[name=entrega]:checked") || {}).value || "";
-      localStorage.setItem("cdf-datos", JSON.stringify({
-        nombre: form.nombre.value,
-        nota: form.nota.value,
-        entrega
-      }));
+      localStorage.setItem("cdf-datos", JSON.stringify({ nota: form.nota.value, entrega }));
     } catch(e) {}
   };
 
-  function mensaje(){
-    const nombre = form.nombre.value.trim();
+  function mensajeLista(){
     const entrega = (form.querySelector("input[name=entrega]:checked") || {}).value || "";
     const nota = form.nota.value.trim();
     const lineas = Object.entries(lista).map(([id,n]) => `• ${porId[id].nombre}: ${piezas(n)}`);
     return [
-      `Hola, Magic Christmas. ${nombre ? "Soy " + nombre + ". " : ""}Vi su catálogo en la página y quiero apartar:`,
+      "Hola, Magic Christmas. Vi su catálogo en la página y quiero apartar:",
       ...lineas,
       "",
       "Entrega: " + entrega.charAt(0).toLowerCase() + entrega.slice(1),
       ...(nota ? ["Nota: " + nota] : []),
-      "¿Me pueden decir los precios y si hay en existencia? Gracias."
+      "¿Me pueden pasar precios y confirmar existencia? Gracias."
     ].join("\n");
   }
   function pintarLista(){
     const ids = Object.keys(lista);
+    const nTotal = total();
     $("[data-renglones]").innerHTML = ids.map(id => {
       const p = porId[id];
       return `<li class="renglon"><img src="${p.img}" alt=""${p.pos ? ` style="object-position:${p.pos}"` : ""}><div><b>${esc(p.nombre)}</b><button class="quitar" type="button" data-quitar="${id}">Quitar</button></div><div class="paso" role="group" aria-label="Piezas de ${esc(p.nombre)}"><button type="button" data-menos="${id}" aria-label="Quitar una">−</button><output>${lista[id]}</output><button type="button" data-mas="${id}" aria-label="Agregar una">+</button></div></li>`;
     }).join("");
     const vacia = ids.length === 0;
+    $("[data-hoja-sub]").textContent = vacia ? "" : `${piezas(nTotal)} listas para cotizar`;
     $("[data-vacia]").hidden = !vacia;
     form.hidden = vacia;
     vaciarBtn.hidden = ids.length < 2;
-    $("[data-enviar]").disabled = vacia;
+    const btnEnviar = $("[data-enviar]");
+    btnEnviar.disabled = vacia;
+    btnEnviar.textContent = vacia
+      ? "Enviar mi lista por WhatsApp"
+      : (nTotal === 1 ? "Enviar 1 pieza por WhatsApp" : `Enviar lista de ${nTotal} piezas por WhatsApp`);
     $("[data-ayuda]").textContent = vacia
       ? "Agrega al menos una pieza para enviar tu lista."
-      : "Se abre WhatsApp con tu lista ya escrita. Te contestamos con precios y existencias.";
-    if (vacia) $("[data-muestra]").hidden = true;
-    else if (!$("[data-muestra]").hidden) $("[data-mensaje]").textContent = mensaje();
+      : "Se abre WhatsApp con tu lista escrita. Te contestamos con precios y existencias.";
+    if (vacia) {
+      $("[data-muestra]").hidden = true;
+      cierreOk.hidden = true;
+    } else if (!$("[data-muestra]").hidden) {
+      $("[data-mensaje]").textContent = mensajeLista();
+    }
   }
-  function abrirLista(origen){
+  function abrirLista(origen, location = "nav"){
     ultimoFoco = origen || document.activeElement;
+    cierreOk.hidden = true;
     pintarLista();
-    hoja.showModal();
+    track("list_open", { location, total_items: total() });
+    if (!hoja.open) hoja.showModal();
   }
   vaciarBtn.addEventListener("click", () => {
     const copia = { ...lista };
@@ -782,11 +907,11 @@ fieldset.campo{border:0;margin:0;padding:0}
   });
   form.addEventListener("input", () => {
     guardarDatos();
-    if (!$("[data-muestra]").hidden) $("[data-mensaje]").textContent = mensaje();
+    if (!$("[data-muestra]").hidden && total()) $("[data-mensaje]").textContent = mensajeLista();
   });
   form.addEventListener("change", () => {
     guardarDatos();
-    if (!$("[data-muestra]").hidden) $("[data-mensaje]").textContent = mensaje();
+    if (!$("[data-muestra]").hidden && total()) $("[data-mensaje]").textContent = mensajeLista();
   });
   form.addEventListener("submit", e => e.preventDefault());
   hoja.addEventListener("click", e => { if (e.target === hoja) hoja.close(); });
@@ -794,26 +919,21 @@ fieldset.campo{border:0;margin:0;padding:0}
     ocultarDeshacer();
     if (ultimoFoco && ultimoFoco.isConnected) ultimoFoco.focus();
   });
+  $("[data-ir-llegar]").addEventListener("click", () => { hoja.close(); });
 
-  const enviar = $("[data-enviar]");
-  enviar.addEventListener("click", () => {
+  $("[data-enviar]").addEventListener("click", () => {
     if (!total()) return;
-    const texto = mensaje();
-    if (WHATSAPP) {
-      const a = document.createElement("a");
-      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
-      a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
-      return;
-    }
-    const m = $("[data-muestra]");
-    m.hidden = false;
-    $("[data-mensaje]").textContent = texto;
-    m.scrollIntoView({block:"nearest", behavior: sinMovimiento() ? "auto" : "smooth"});
+    const entrega = ($("#entrega-envio").checked) ? "envio" : "tienda";
+    despacharWhatsApp(mensajeLista(), { location: "drawer", total_items: total(), delivery_mode: entrega });
+  });
+  $("[data-duda-general]").addEventListener("click", () => {
+    const texto = "Hola, Magic Christmas. Vi su catálogo de Navidad en la página y quiero preguntar por una pieza.";
+    despacharWhatsApp(texto, { location: "apartar", total_items: total() });
   });
   $("[data-copiar]").addEventListener("click", async (e) => {
     const b = e.currentTarget;
     const texto = $("[data-mensaje]").textContent;
-    try { await navigator.clipboard.writeText(texto); b.textContent = "Mensaje copiado"; }
+    try { await navigator.clipboard.writeText(texto); b.textContent = "Mensaje copiado"; cierreOk.hidden = false; }
     catch(err) {
       const r = document.createRange();
       r.selectNodeContents($("[data-mensaje]"));
@@ -823,7 +943,7 @@ fieldset.campo{border:0;margin:0;padding:0}
     setTimeout(() => { b.textContent = "Copiar mensaje"; }, 2200);
   });
 
-  // visor de foto con navegación anterior/siguiente
+  // visor de foto con navegación y consulta rápida de 1 pieza
   const visor = $("[data-visor]");
   const visorImg = $("[data-v-img]");
   function pintarVisor(id){
@@ -846,6 +966,7 @@ fieldset.campo{border:0;margin:0;padding:0}
   function abrirVisor(id, origen){
     ultimoFoco = origen || document.activeElement;
     pintarVisor(id);
+    if (porId[id]) track("item_view", { id, cat: porId[id].cat });
     if (!visor.open) visor.showModal();
   }
   function moverVisor(dir){
@@ -857,6 +978,11 @@ fieldset.campo{border:0;margin:0;padding:0}
   }
   $("[data-v-prev]").addEventListener("click", () => moverVisor(-1));
   $("[data-v-next]").addEventListener("click", () => moverVisor(1));
+  $("[data-v-wa]").addEventListener("click", () => {
+    const p = porId[visor.dataset.id]; if (!p) return;
+    const texto = `Hola, Magic Christmas. Vi «${p.nombre}» en su catálogo y me gustaría saber el precio y si hay en existencia. Gracias.`;
+    despacharWhatsApp(texto, { location: "visor", item_id: p.id, cat: p.cat, total_items: total() });
+  });
   visor.addEventListener("keydown", e => {
     if (e.key === "ArrowLeft") { e.preventDefault(); moverVisor(-1); }
     if (e.key === "ArrowRight") { e.preventDefault(); moverVisor(1); }
@@ -881,9 +1007,10 @@ fieldset.campo{border:0;margin:0;padding:0}
       return;
     }
     const ver = e.target.closest("[data-ver]"); if (ver) return abrirVisor(ver.dataset.ver, ver);
-    const abrir = e.target.closest("[data-abrir-lista]"); if (abrir) return abrirLista(abrir);
+    const abrir = e.target.closest("[data-abrir-lista]"); if (abrir) return abrirLista(abrir, abrir.dataset.abrirLista || "nav");
     const c = e.target.closest("[data-cerrar]"); if (c) return c.closest("dialog").close();
   });
+  $("[data-maps-click]").addEventListener("click", () => track("maps_click", { location: "como_llegar" }));
 
   // control pausa/reproducir del video de portada
   const vidAparador = $("[data-aparador]");
