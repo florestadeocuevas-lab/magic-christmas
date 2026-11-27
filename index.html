@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1E9DC">
+<!-- Quitar noindex al activar la versión de producción con el WhatsApp real -->
+<meta name="robots" content="noindex, nofollow">
+<title>Magic Christmas, adornos de Navidad en Jocotepec</title>
+<meta name="description" content="Árboles decorados, Santas de tamaño real, monos de nieve y esferas en Jocotepec, Jalisco. Arma tu lista y apártalos por WhatsApp.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Actualizar og:url y og:image cuando apunte al dominio final -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Magic Christmas">
+<meta property="og:title" content="Magic Christmas, adornos de Navidad en Jocotepec">
+<meta property="og:description" content="Árboles decorados, Santas de tamaño real, monos de nieve y esferas. Arma tu lista y apártalos por WhatsApp.">
+<meta property="og:url" content="https://florestadeocuevas-lab.github.io/magic-christmas/">
+<meta property="og:image" content="https://florestadeocuevas-lab.github.io/magic-christmas/img/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Magic Christmas, adornos de Navidad en Jocotepec, Jalisco">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Magic Christmas, adornos de Navidad en Jocotepec">
+<meta name="twitter:description" content="Árboles decorados, Santas de tamaño real, monos de nieve y esferas. Arma tu lista y apártalos por WhatsApp.">
+<meta name="twitter:image" content="https://florestadeocuevas-lab.github.io/magic-christmas/img/og-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/fachada-noche.jpg" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Concepto: el arco de los portales de Jocotepec como puerta de la tienda. Las fotos se asoman por arcos; el adorno de temporada cuelga de la clave. Página clara de cantera, la noche para el camino a la tienda. Una sola marca visual, sin modo oscuro a propósito. */
+:root{
+  color-scheme: light;
+  --noche:#1B2131;
+  --noche-2:#262D40;
+  --cantera:#F1E9DC;
+  --cantera-2:#E7DCCA;
+  --papel:#FAF6EF;
+  --rojo:#B01E2F;
+  --rojo-hondo:#8F1726;
+  --oro:#D6A447;
+  --tinta:#1B2131;
+  --tinta-suave:#4B5063;
+  --sobre-noche:#C9C2B4;
+  --linea:#D6CAB5;
+  --linea-noche:#3A4258;
+  --velo:rgba(27,33,49,.56);
+  --velo-control:rgba(27,33,49,.76);
+  --sombra-esfera:rgba(27,33,49,.42);
+  --toque:rgba(176,30,47,.16);
+
+  --display:"Gloock", "Iowan Old Style", Georgia, serif;
+  --texto:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t-hero:clamp(42px, 5.8vw, 78px);
+  --t-section:clamp(34px, 4vw, 52px);
+  --t-title:22px;
+  --t-body:17px;
+  --t-small:15px;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px; --s-9:120px;
+  --radio:10px;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{
+  overflow-x:clip;
+  scroll-padding-top:84px;
+  scrollbar-color:var(--linea) var(--cantera);
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+body{
+  margin:0;
+  overflow-x:clip;
+  background:var(--cantera);
+  color:var(--tinta);
+  caret-color:var(--rojo);
+  font:400 var(--t-body)/1.55 var(--texto);
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:var(--toque);
+}
+body:has(dialog[open]){overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--cantera)}
+::selection{background:var(--noche);color:var(--cantera)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{margin:0;text-wrap:pretty}
+figure{margin:0}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:4px;touch-action:manipulation}
+button,input,label,textarea{font:inherit;color:inherit;touch-action:manipulation}
+[id]{scroll-margin-top:84px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saltar{position:absolute;left:-9999px;top:var(--s-3);z-index:40;background:var(--noche);color:var(--cantera);padding:var(--s-3) var(--s-4);border-radius:999px;text-decoration:none;font-weight:600;font-size:var(--t-small)}
+.saltar:focus-visible{left:var(--s-4)}
+
+/* aviso de muestra */
+.muestra{background:var(--noche);color:var(--sobre-noche);font-size:14px;line-height:1.4}
+.muestra .wrap{padding-block:var(--s-2);display:flex;gap:var(--s-3);flex-wrap:wrap;justify-content:space-between;align-items:center}
+.muestra b{color:var(--cantera);font-weight:600}
+
+/* barra */
+.barra{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:var(--cantera);border-bottom:1px solid var(--linea)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding-block:var(--s-3)}
+.logo{display:inline-flex;align-items:center;gap:var(--s-3);text-decoration:none}
+.logo svg{width:36px;height:36px;flex:none}
+.logo span{font:400 22px/1 var(--display);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:var(--s-5)}
+.nav a{text-decoration:none;font-weight:500;font-size:var(--t-small);white-space:nowrap;padding-block:var(--s-2)}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.lista-btn{display:inline-flex;align-items:center;gap:var(--s-2);border:1.5px solid var(--noche);background:transparent;border-radius:999px;padding:var(--s-2) var(--s-4);font-weight:600;font-size:var(--t-small);cursor:pointer;min-height:44px;white-space:nowrap;transition:background-color .15s var(--ease-out), color .15s var(--ease-out), transform .12s var(--ease-out)}
+.lista-btn:hover{background:var(--noche);color:var(--cantera)}
+.lista-btn:active{transform:scale(.97)}
+.cuenta{min-width:24px;height:24px;border-radius:999px;background:var(--rojo);color:var(--cantera);font-size:13px;display:inline-grid;place-items:center;padding:0 var(--s-1);font-variant-numeric:tabular-nums;transition:transform .2s var(--ease-out), background-color .15s}
+.cuenta[data-cero]{background:var(--cantera-2);color:var(--tinta-suave)}
+.lista-btn:hover .cuenta[data-cero]{background:var(--noche-2);color:var(--cantera)}
+@media (prefers-reduced-motion:no-preference){
+  .cuenta.salto{animation:pulso .26s var(--ease-out)}
+  @keyframes pulso{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+}
+@media (max-width:720px){.nav a{display:none}.logo span{font-size:19px}}
+
+/* portada */
+.portada .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:var(--s-7);row-gap:var(--s-6);align-items:center;padding-block:var(--s-6) var(--s-7)}
+.portada h1{font-size:var(--t-hero);line-height:1.02;letter-spacing:-.01em}
+.portada .lede{font-size:19px;line-height:1.5;max-width:36ch;margin-top:var(--s-5);color:var(--tinta-suave)}
+.acciones{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:var(--s-2);min-height:48px;padding:var(--s-3) var(--s-5);border-radius:999px;font:600 16px/1 var(--texto);text-decoration:none;cursor:pointer;border:0;transition:transform .12s var(--ease-out), background-color .15s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-rojo{background:var(--rojo);color:var(--cantera)}
+.btn-rojo:hover{background:var(--rojo-hondo)}
+.btn-borde{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--noche)}
+.btn-borde:hover{background:var(--cantera-2)}
+
+.aparador{position:relative;justify-self:center;width:min(100%, 408px)}
+.arco{position:relative;border-radius:999px 999px 0 0;overflow:clip;background:var(--noche);border:14px solid var(--noche);border-bottom-width:0;aspect-ratio:3/4}
+.arco video,.arco img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 0 0}
+.pendulo{position:absolute;top:12px;left:50%;width:40px;margin-left:-20px;transform-origin:50% 0;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 10px var(--sombra-esfera))}
+.pendulo svg{width:40px;height:auto;display:block}
+@media (prefers-reduced-motion:no-preference){
+  .pendulo{animation:columpio 2.4s var(--ease-out) .25s both}
+  @keyframes columpio{0%{transform:rotate(14deg)}22%{transform:rotate(-9deg)}44%{transform:rotate(5deg)}66%{transform:rotate(-2.5deg)}84%{transform:rotate(1deg)}100%{transform:rotate(0)}}
+}
+.pausa-video{position:absolute;right:var(--s-3);bottom:var(--s-3);z-index:3;width:44px;height:44px;border-radius:999px;border:0;background:var(--velo-control);color:var(--cantera);display:inline-grid;place-items:center;cursor:pointer;transition:background-color .15s var(--ease-out), transform .12s var(--ease-out)}
+.pausa-video:hover{background:var(--noche)}
+.pausa-video:active{transform:scale(.95)}
+.pausa-video svg{width:16px;height:16px}
+.pie-foto{margin-top:var(--s-3);font-size:14px;color:var(--tinta-suave);text-align:center}
+@media (max-width:860px){
+  .portada .wrap{grid-template-columns:minmax(0,1fr);row-gap:var(--s-6);padding-block:var(--s-6) var(--s-7)}
+  .aparador{width:min(100%, 350px)}
+}
+
+/* catálogo */
+.catalogo{background:var(--papel);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.catalogo .wrap{padding-block:var(--s-9)}
+.cabeza{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--s-4) var(--s-7)}
+.cabeza h2{font-size:var(--t-section);line-height:1.02}
+.cabeza p{max-width:46ch;color:var(--tinta-suave)}
+.filtros{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-6)}
+.chip{min-height:44px;padding:var(--s-2) var(--s-4);border-radius:999px;border:1.5px solid var(--linea);background:var(--papel);font-weight:500;font-size:var(--t-small);cursor:pointer;white-space:nowrap;transition:border-color .15s var(--ease-out), background-color .15s var(--ease-out), color .15s var(--ease-out)}
+.chip:hover{border-color:var(--noche)}
+.chip[aria-pressed="true"]{background:var(--noche);border-color:var(--noche);color:var(--cantera)}
+.chip .n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:var(--s-2)}
+.rejilla{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:var(--s-7) var(--s-5);margin-top:var(--s-7)}
+@media (max-width:1080px){.rejilla{grid-template-columns:repeat(3, minmax(0, 1fr))}}
+@media (max-width:780px){.rejilla{grid-template-columns:repeat(2, minmax(0, 1fr));gap:var(--s-6) var(--s-4)}}
+.pieza{display:flex;flex-direction:column;min-width:0}
+.pieza .foto{all:unset;cursor:zoom-in;display:block;position:relative;width:100%;border-radius:999px 999px var(--radio) var(--radio);overflow:clip;aspect-ratio:4/5;background:var(--cantera-2);transition:box-shadow .16s var(--ease-out)}
+.pieza .foto:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.pieza .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (hover:hover){.pieza .foto:hover{box-shadow:0 0 0 2px var(--noche)}}
+.pieza h3{font-size:var(--t-title);line-height:1.15;margin-top:var(--s-4)}
+.pieza p{font-size:var(--t-small);color:var(--tinta-suave);margin-top:var(--s-2);line-height:1.45}
+.pieza .agregar{margin-top:auto;padding-top:var(--s-4)}
+.agregar-btn{width:100%;min-height:46px;border-radius:999px;border:1.5px solid var(--noche);background:transparent;font-weight:600;font-size:var(--t-small);cursor:pointer;white-space:nowrap;transition:transform .12s var(--ease-out), background-color .15s var(--ease-out), color .15s var(--ease-out)}
+.agregar-btn:hover{background:var(--noche);color:var(--cantera)}
+.agregar-btn:active{transform:scale(.97)}
+.paso{display:flex;align-items:center;justify-content:space-between;min-height:46px;border-radius:999px;background:var(--noche);color:var(--cantera);padding:0 var(--s-1)}
+.paso button{width:40px;height:40px;border-radius:999px;border:0;background:transparent;color:var(--cantera);font-size:22px;line-height:1;cursor:pointer;display:inline-grid;place-items:center;transition:background-color .12s}
+.paso button:hover{background:var(--noche-2)}
+.paso output{font-weight:600;font-size:var(--t-small);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:600px){
+  .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gutter-l));margin-right:calc(-1 * var(--gutter-r));padding:0 var(--gutter-r) var(--s-1) var(--gutter-l)}
+  .filtros::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .rejilla{gap:var(--s-6) var(--s-3)}
+  .pieza h3{font-size:19px;margin-top:var(--s-3)}
+  .pieza p{font-size:14px}
+  .agregar-btn{font-size:14px;padding-inline:var(--s-2)}
+  .pieza .paso output{font-size:13px}
+  .pieza .paso button{width:36px;height:36px}
+  .catalogo .wrap{padding-block:var(--s-8)}
+}
+
+/* cómo apartar */
+.apartar .wrap{padding-block:var(--s-9)}
+.apartar h2{font-size:var(--t-section);line-height:1.02;max-width:16ch}
+.pasos{list-style:none;margin:var(--s-7) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s-7);row-gap:var(--s-6);counter-reset:p}
+.pasos li{counter-increment:p;border-top:1.5px solid var(--noche);padding-top:var(--s-4);min-width:0}
+.pasos li::before{content:counter(p);font:400 44px/1 var(--display);color:var(--rojo);display:block;margin-bottom:var(--s-3);font-variant-numeric:tabular-nums}
+.pasos b{display:block;font-size:var(--t-title);font-weight:600;margin-bottom:var(--s-2)}
+.pasos span{color:var(--tinta-suave)}
+@media (max-width:760px){
+  .apartar .wrap{padding-block:var(--s-8)}
+  .pasos{grid-template-columns:minmax(0,1fr)}
+}
+
+/* cómo llegar */
+.llegar{background:var(--noche);color:var(--cantera)}
+.llegar .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:var(--s-7);row-gap:var(--s-6);align-items:start;padding-block:var(--s-9)}
+.llegar-cabeza{grid-column:1;grid-row:1}
+.llegar-pasos{grid-column:1;grid-row:2}
+.llegar h2{font-size:var(--t-section);line-height:1.02}
+.llegar .intro{color:var(--sobre-noche);margin-top:var(--s-4);max-width:44ch}
+.ruta{grid-column:2;grid-row:1 / span 2;align-self:center;position:relative;width:min(100%, 384px);justify-self:center}
+.ruta .arco{border-color:var(--cantera);aspect-ratio:3/4.2}
+.ruta video{cursor:pointer}
+.tramos{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--linea-noche)}
+.tramos li{border-bottom:1px solid var(--linea-noche)}
+.tramo{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--s-3);align-items:baseline;padding:var(--s-4) var(--s-3);cursor:pointer;border-radius:6px;transition:background-color .15s var(--ease-out)}
+.tramo:hover{background:var(--noche-2)}
+.tramo:focus-visible{outline:3px solid var(--oro);outline-offset:-3px}
+.tramo .seg{font-variant-numeric:tabular-nums;color:var(--sobre-noche);font-size:14px;white-space:nowrap}
+.tramo b{font-weight:600;font-size:18px;display:block}
+.tramo small{display:block;color:var(--sobre-noche);font-size:var(--t-small);margin-top:var(--s-1)}
+.tramo[aria-current="step"]{background:var(--noche-2)}
+.tramo[aria-current="step"] b,.tramo[aria-current="step"] .seg{color:var(--oro)}
+.mapa{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin-top:var(--s-6)}
+.btn-cantera{background:var(--cantera);color:var(--noche)}
+.btn-cantera:hover{background:var(--cantera-2)}
+.mapa p{font-size:14px;color:var(--sobre-noche);max-width:34ch}
+@media (max-width:900px){
+  .llegar .wrap{grid-template-columns:minmax(0,1fr);padding-block:var(--s-8)}
+  .llegar-cabeza,.llegar-pasos,.ruta{grid-column:1;grid-row:auto}
+  .llegar-cabeza{order:1}
+  .ruta{order:2;width:min(100%, 340px)}
+  .llegar-pasos{order:3}
+}
+
+/* pie */
+.pie .wrap{padding-block:var(--s-8);display:flex;flex-wrap:wrap;gap:var(--s-5) var(--s-7);justify-content:space-between;align-items:end}
+.pie .logo span{font-size:28px}
+.pie-enlaces{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);align-items:center}
+.pie-enlaces a,.pie-enlaces button{all:unset;cursor:pointer;font-size:var(--t-small);font-weight:500;padding-block:var(--s-1);white-space:nowrap}
+.pie-enlaces a:hover,.pie-enlaces button:hover{text-decoration:underline;text-underline-offset:4px}
+.pie-enlaces a:focus-visible,.pie-enlaces button:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
+.pie p{font-size:var(--t-small);color:var(--tinta-suave);max-width:46ch;margin-top:var(--s-3)}
+
+/* barra inferior móvil */
+.flotante{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:var(--s-3) var(--gutter-r) calc(var(--s-3) + env(safe-area-inset-bottom, 0px)) var(--gutter-l);background:var(--noche);color:var(--cantera);border-top:1px solid var(--linea-noche);display:none;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.flotante .btn{min-height:44px}
+.flotante span{font-weight:500;font-variant-numeric:tabular-nums}
+@media (max-width:720px){.flotante.activa{display:flex}body.con-lista{padding-bottom:84px}}
+
+/* hojas (lista y foto) */
+dialog{border:0;padding:0;color:var(--tinta);background:var(--papel)}
+dialog::backdrop{background:var(--velo)}
+.hoja{margin:0 0 0 auto;height:100%;max-height:100%;width:min(100%, 460px);flex-direction:column}
+.hoja[open]{display:flex}
+@media (prefers-reduced-motion:no-preference){
+  .hoja[open]{animation:entra .24s var(--ease-out)}
+  @keyframes entra{from{transform:translateX(20px);opacity:.6}to{transform:none;opacity:1}}
+}
+@media (max-width:620px){
+  .hoja{margin:auto 0 0;width:100%;max-width:100%;height:auto;max-height:92dvh;border-radius:16px 16px 0 0}
+  @media (prefers-reduced-motion:no-preference){
+    .hoja[open]{animation:sube .24s var(--ease-out)}
+    @keyframes sube{from{transform:translateY(28px);opacity:.6}to{transform:none;opacity:1}}
+  }
+}
+.hoja header{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);padding:var(--s-5) var(--s-5) var(--s-4);border-bottom:1px solid var(--linea)}
+.hoja-titulo{display:flex;align-items:baseline;gap:var(--s-3);min-width:0}
+.hoja h2{font-size:30px}
+.vaciar-btn{all:unset;cursor:pointer;font-size:14px;color:var(--tinta-suave);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.vaciar-btn:hover{color:var(--rojo)}
+.vaciar-btn:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
+.cerrar{width:44px;height:44px;border-radius:999px;border:0;background:var(--cantera-2);cursor:pointer;display:inline-grid;place-items:center;flex:none;transition:background-color .15s}
+.cerrar:hover{background:var(--linea)}
+.cerrar svg{width:18px;height:18px}
+.hoja .cuerpo{padding:var(--s-5);overflow:auto;overscroll-behavior:contain;flex:1;display:flex;flex-direction:column;gap:var(--s-5)}
+.deshacer{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);background:var(--cantera);border:1px solid var(--linea);border-radius:8px;padding:var(--s-3) var(--s-4);font-size:14px}
+.deshacer[hidden]{display:none}
+.deshacer button{all:unset;cursor:pointer;font-weight:600;color:var(--rojo);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.deshacer button:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
+.renglones{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-4)}
+.renglones:empty{display:none}
+.renglon{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--s-3);align-items:center}
+.renglon img{width:64px;height:76px;object-fit:cover;border-radius:999px 999px 6px 6px;background:var(--cantera-2)}
+.renglon b{font-weight:600;display:block;line-height:1.25}
+.renglon .quitar{all:unset;cursor:pointer;font-size:14px;color:var(--tinta-suave);text-decoration:underline;text-underline-offset:3px;margin-top:var(--s-1);display:inline-block}
+.renglon .quitar:hover{color:var(--rojo)}
+.renglon .quitar:focus-visible{outline:3px solid var(--oro);outline-offset:2px;border-radius:4px}
+.renglon .paso{min-height:40px;width:120px}
+.renglon .paso button{width:36px;height:36px}
+.vacia{color:var(--tinta-suave)}
+.vacia[hidden]{display:none}
+.vacia b{display:block;font:400 24px/1.2 var(--display);color:var(--tinta);margin-bottom:var(--s-2)}
+.formulario{display:grid;gap:var(--s-4)}
+.formulario[hidden]{display:none}
+.campo label,.campo legend{display:block;font-weight:600;font-size:var(--t-small);margin-bottom:var(--s-2)}
+.campo input[type=text],.campo textarea{width:100%;font:inherit;font-size:16px;padding:var(--s-3);border:1.5px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--tinta)}
+.campo input[type=text]:focus-visible,.campo textarea:focus-visible{border-color:var(--noche);outline:3px solid var(--oro);outline-offset:1px}
+.campo textarea{min-height:76px;resize:vertical}
+fieldset.campo{border:0;margin:0;padding:0}
+.opciones{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.opciones label{display:flex;align-items:center;gap:var(--s-2);font-weight:500;font-size:var(--t-small);margin:0;border:1.5px solid var(--linea);border-radius:999px;padding:var(--s-2) var(--s-4);min-height:44px;cursor:pointer;transition:border-color .15s, background-color .15s}
+.opciones input{accent-color:var(--noche);margin:0}
+.opciones label:has(input:checked){border-color:var(--noche);background:var(--cantera)}
+.hoja footer{padding:var(--s-4) var(--s-5) calc(var(--s-5) + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--linea);display:grid;gap:var(--s-3)}
+.hoja footer .btn{width:100%}
+.nota-muestra{background:var(--cantera);border:1px solid var(--linea);border-radius:10px;padding:var(--s-4);font-size:var(--t-small);display:grid;gap:var(--s-3)}
+.nota-muestra[hidden]{display:none}
+.nota-muestra pre{margin:0;white-space:pre-wrap;font:400 15px/1.5 var(--texto);background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:var(--s-3);max-height:220px;overflow:auto}
+.ayuda{font-size:14px;color:var(--tinta-suave);text-align:center;min-height:1lh}
+
+/* visor de foto */
+.visor{width:min(100% - 32px, 880px);max-height:calc(100dvh - 32px);border-radius:14px;overflow:hidden}
+.visor[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.visor .grande{position:relative;background:var(--noche);min-height:0}
+.visor .grande img{width:100%;height:100%;max-height:calc(100dvh - 32px);object-fit:cover}
+.visor .info{padding:var(--s-6);display:flex;flex-direction:column;gap:var(--s-4);min-width:0;overflow:auto;overscroll-behavior:contain}
+.visor-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.visor-meta{font-size:14px;color:var(--tinta-suave);font-variant-numeric:tabular-nums}
+.visor h2{font-size:34px;line-height:1.06}
+.visor p{color:var(--tinta-suave)}
+.visor .precio{font-size:14px}
+.visor-nav{margin-top:auto;padding-top:var(--s-4);border-top:1px solid var(--linea);display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
+.visor-nav button{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:var(--s-2) var(--s-3);border-radius:999px;border:1.5px solid var(--linea);background:transparent;font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap;transition:border-color .15s, background-color .15s}
+.visor-nav button:hover{border-color:var(--noche);background:var(--cantera)}
+.visor-nav svg{width:16px;height:16px;flex:none}
+@media (max-width:660px){
+  .visor[open]{grid-template-columns:minmax(0,1fr);overflow:auto}
+  .visor .grande img{max-height:52dvh}
+  .visor .info{padding:var(--s-5)}
+  .visor h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#inicio">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="arco" fill-rule="evenodd" d="M10 100V50a40 40 0 0 1 80 0v50H76V50a26 26 0 0 0-52 0v50Z"/>
+    <g id="cordon"><rect x="48.5" y="24" width="3" height="28" fill="#D6A447"/><rect x="45" y="49" width="10" height="5" rx="1" fill="#D6A447"/></g>
+    <circle id="esfera" cx="50" cy="65" r="12" fill="#B01E2F"/>
+    <symbol id="marca" viewBox="0 0 100 100"><use href="#arco" fill="#1B2131"/><use href="#cordon"/><use href="#esfera"/></symbol>
+    <symbol id="ic-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-pausa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="muestra" role="note">
+  <div class="wrap">
+    <span><b>Versión de muestra.</b> Faltan el WhatsApp de la tienda, el horario y la dirección exacta.</span>
+  </div>
+</div>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Magic Christmas, inicio"><svg aria-hidden="true"><use href="#marca"/></svg><span translate="no">Magic Christmas</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-llegar">Cómo llegar</a>
+      <button class="lista-btn" type="button" data-abrir-lista>Mi lista <span class="cuenta" data-cuenta data-cero aria-live="polite">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada" aria-labelledby="titulo">
+    <div class="wrap">
+      <div>
+        <h1 id="titulo">Adornos de Navidad en Jocotepec.</h1>
+        <p class="lede">Árboles, Santas de tamaño real y esferas para apartar por WhatsApp.</p>
+        <div class="acciones">
+          <a class="btn btn-rojo" href="#catalogo">Ver el catálogo</a>
+          <a class="btn btn-borde" href="#como-llegar">Cómo llegar</a>
+        </div>
+      </div>
+      <figure class="aparador">
+        <div class="arco">
+          <video data-aparador src="video/aparador.mp4" poster="img/fachada-noche.jpg" autoplay muted loop playsinline preload="metadata" aria-label="La entrada de la tienda de noche, con dos Santas de tamaño real en la puerta"></video>
+          <button class="pausa-video" type="button" data-pausa-aparador aria-label="Pausar video del aparador" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#ic-pausa"/></svg>
+          </button>
+        </div>
+        <div class="pendulo" aria-hidden="true">
+          <svg viewBox="0 0 40 92">
+            <rect x="18.5" y="0" width="3" height="54" fill="#D6A447"/>
+            <rect x="14" y="51" width="12" height="6" rx="1.5" fill="#D6A447"/>
+            <circle cx="20" cy="70" r="16" fill="#B01E2F"/>
+            <ellipse cx="14" cy="64" rx="4" ry="2.6" fill="#F1E9DC" opacity=".35"/>
+          </svg>
+        </div>
+        <figcaption class="pie-foto">La entrada de la tienda, de noche.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="catalogo" id="catalogo" aria-labelledby="t-catalogo">
+    <div class="wrap">
+      <div class="cabeza">
+        <h2 id="t-catalogo">Catálogo de Navidad</h2>
+        <p>El precio cambia según el tamaño y el modelo. Agrega lo que te guste a tu lista y te pasamos los precios por WhatsApp.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar el catálogo" data-filtros></div>
+      <div class="rejilla" data-rejilla aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="apartar" aria-labelledby="t-apartar">
+    <div class="wrap">
+      <h2 id="t-apartar">Así se aparta</h2>
+      <ol class="pasos">
+        <li><b>Arma tu lista</b><span>Toca «Agregar a mi lista» en lo que te guste y elige cuántas piezas.</span></li>
+        <li><b>Mándala por WhatsApp</b><span>Te contestamos con precios, tamaños y lo que hay en existencia.</span></li>
+        <li><b>Recógela en la tienda</b><span>A un paso de la plaza de Jocotepec. Si necesitas envío, pregúntanos en el mismo mensaje.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="llegar" id="como-llegar" aria-labelledby="t-llegar">
+    <div class="wrap">
+      <div class="llegar-cabeza">
+        <h2 id="t-llegar">Cómo llegar desde la plaza</h2>
+        <p class="intro">Grabamos el camino desde el jardín principal hasta la puerta. Toca un tramo para verlo.</p>
+      </div>
+      <figure class="ruta">
+        <div class="arco">
+          <video data-ruta src="video/como-llegar.mp4" poster="img/ruta-poster.jpg" muted playsinline preload="metadata" controls aria-label="Video del camino desde la plaza de Jocotepec hasta la tienda"></video>
+        </div>
+      </figure>
+      <div class="llegar-pasos">
+        <ul class="tramos" data-tramos>
+          <li><button class="tramo" type="button" data-t="0"><span class="seg">0:00</span><span><b>El jardín y el campanario</b><small>Empieza en la plaza principal.</small></span></button></li>
+          <li><button class="tramo" type="button" data-t="2.7"><span class="seg">0:03</span><span><b>Hacia los portales</b><small>Cruza el jardín hacia los arcos.</small></span></button></li>
+          <li><button class="tramo" type="button" data-t="12"><span class="seg">0:12</span><span><b>Bajo los arcos</b><small>Camina por el portal, junto a las jardineras de agave.</small></span></button></li>
+          <li><button class="tramo" type="button" data-t="18.7"><span class="seg">0:19</span><span><b>Cruza la calle</b><small>Frente al portal está la tienda.</small></span></button></li>
+          <li><button class="tramo" type="button" data-t="25.3"><span class="seg">0:25</span><span><b>Llegaste</b><small>Los Santas te esperan en la puerta.</small></span></button></li>
+        </ul>
+        <div class="mapa">
+          <a class="btn btn-cantera" href="https://www.google.com/maps/search/?api=1&query=Jard%C3%ADn+Principal+Jocotepec+Jalisco" target="_blank" rel="noopener">Abrir el jardín en Google Maps</a>
+          <p>La dirección exacta y el horario se agregan al confirmarlos con la tienda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#marca"/></svg><span translate="no">Magic Christmas</span></a>
+      <p>Adornos de Navidad en Jocotepec, Jalisco. Las fotos y los videos son de la tienda.</p>
+    </div>
+    <nav class="pie-enlaces" aria-label="Enlaces del pie">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-llegar">Cómo llegar</a>
+      <button type="button" data-abrir-lista>Mi lista</button>
+    </nav>
+  </div>
+</footer>
+
+<div class="flotante" data-flotante>
+  <span data-flotante-texto>Mi lista</span>
+  <button class="btn btn-rojo" type="button" data-abrir-lista>Ver mi lista</button>
+</div>
+
+<dialog class="hoja" data-hoja aria-labelledby="t-lista">
+  <header>
+    <div class="hoja-titulo">
+      <h2 id="t-lista">Mi lista</h2>
+      <button class="vaciar-btn" type="button" data-vaciar hidden>Vaciar lista</button>
+    </div>
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg aria-hidden="true"><use href="#ic-cerrar"/></svg></button>
+  </header>
+  <div class="cuerpo">
+    <div class="deshacer" data-deshacer role="status" aria-live="polite" hidden>
+      <span data-deshacer-texto></span>
+      <button type="button" data-deshacer-btn>Deshacer</button>
+    </div>
+    <ul class="renglones" data-renglones></ul>
+    <div class="vacia" data-vacia><b>Todavía no agregas nada.</b>Toca «Agregar a mi lista» en las piezas del catálogo y aquí aparecen.</div>
+    <form class="formulario" data-form novalidate>
+      <div class="campo">
+        <label for="nombre">Tu nombre (opcional)</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Para saber a quién apartarle…">
+      </div>
+      <fieldset class="campo">
+        <legend>Entrega</legend>
+        <div class="opciones">
+          <label><input type="radio" name="entrega" id="entrega-tienda" value="Lo recojo en la tienda." checked> Lo recojo en la tienda</label>
+          <label><input type="radio" name="entrega" id="entrega-envio" value="Quiero saber si hay envío y cuánto cuesta."> Quiero envío</label>
+        </div>
+      </fieldset>
+      <div class="campo">
+        <label for="nota">Nota (opcional)</label>
+        <textarea id="nota" name="nota" placeholder="Por ejemplo: el árbol en 2 metros, o esferas doradas…"></textarea>
+      </div>
+    </form>
+    <div class="nota-muestra" data-muestra hidden>
+      <span>Esta es la versión de muestra: todavía no tenemos el WhatsApp de la tienda. Así llegaría tu mensaje:</span>
+      <pre data-mensaje></pre>
+      <button class="btn btn-borde" type="button" data-copiar>Copiar mensaje</button>
+    </div>
+  </div>
+  <footer>
+    <button class="btn btn-rojo" type="button" data-enviar>Enviar mi lista por WhatsApp</button>
+    <p class="ayuda" data-ayuda aria-live="polite">Se abre WhatsApp con tu lista ya escrita. Te contestamos con precios y existencias.</p>
+  </footer>
+</dialog>
+
+<dialog class="visor" data-visor aria-labelledby="v-titulo">
+  <div class="grande"><img data-v-img src="img/arbol-rojo.jpg" alt=""></div>
+  <div class="info">
+    <div class="visor-top">
+      <span class="visor-meta" data-v-meta></span>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg aria-hidden="true"><use href="#ic-cerrar"/></svg></button>
+    </div>
+    <h2 id="v-titulo" data-v-titulo></h2>
+    <p data-v-texto></p>
+    <p class="precio">Precio: pregúntanos por WhatsApp.</p>
+    <div data-v-agregar></div>
+    <div class="visor-nav">
+      <button type="button" data-v-prev aria-label="Pieza anterior"><svg aria-hidden="true"><use href="#ic-izq"/></svg>Anterior</button>
+      <button type="button" data-v-next aria-label="Pieza siguiente">Siguiente<svg aria-hidden="true"><use href="#ic-der"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  // Número de WhatsApp de la tienda: 52 + 10 dígitos. Vacío = versión de muestra.
+  const WHATSAPP = "";
+
+  const CATS = [
+    {id:"todo", nombre:"Todo"},
+    {id:"arboles", nombre:"Árboles"},
+    {id:"santas", nombre:"Santas y monos de nieve"},
+    {id:"adornos", nombre:"Esferas, faroles y figuras"},
+    {id:"regalo", nombre:"Bolsas de regalo"}
+  ];
+  const catNombre = Object.fromEntries(CATS.map(c => [c.id, c.nombre]));
+
+  const PIEZAS = [
+    {id:"arbol-rojo", cat:"arboles", nombre:"Árbol rojo y dorado", texto:"Esferas rojas, doradas y verdes, monos de nieve y estrella roja en la punta.", img:"img/arbol-rojo.jpg", pos:"50% 45%"},
+    {id:"arbol-morado", cat:"arboles", nombre:"Árbol morado", texto:"Esferas moradas y rosas con monos de nieve de peluche colgados.", img:"img/arbol-morado.jpg", pos:"50% 42%"},
+    {id:"arbol-rosa", cat:"arboles", nombre:"Árbol dorado y rosa", texto:"Moño dorado en la punta, nochebuenas rosadas, esferas claras y duendes entre las ramas.", img:"img/arbol-rosa.jpg", pos:"50% 35%"},
+    {id:"arbol-duendes", cat:"arboles", nombre:"Árbol iluminado con duendes", texto:"Detalle con luces cálidas, esferas blancas y doradas, flores plateadas y duendes de barba larga.", img:"img/arbol-duendes.jpg", pos:"50% 45%"},
+    {id:"santa-grande", cat:"santas", nombre:"Santa de tamaño real", texto:"Tan alto como una persona. Luce en la entrada de tu casa o de tu negocio.", img:"img/santa-grande.jpg", pos:"50% 15%"},
+    {id:"santa-caja", cat:"santas", nombre:"Santa con bufanda blanca", texto:"Figura grande de Santa con bufanda blanca y lentes, lista para la entrada o la sala.", img:"img/santa-caja.jpg", pos:"50% 18%"},
+    {id:"santa-mono", cat:"santas", nombre:"Santa y mono de nieve", texto:"Figuras grandes de cerámica pintada para el jardín, el portal o la sala.", img:"img/santa-mono.jpg", pos:"50% 25%"},
+    {id:"mono-yute", cat:"santas", nombre:"Mono de nieve iluminado", texto:"Mono de nieve grande con luces cálidas, sombrero de copa y bufanda roja con brillo.", img:"img/mono-yute.jpg", pos:"50% 22%"},
+    {id:"esferas", cat:"adornos", nombre:"Esferas de colores", texto:"Esferas de varios colores, acabados y tamaños para armar tu árbol a tu gusto.", img:"img/esferas.jpg", pos:"50% 50%"},
+    {id:"farol", cat:"adornos", nombre:"Farol navideño", texto:"Farol rojo de pie con una escena navideña iluminada dentro de la lámpara.", img:"img/farol.jpg", pos:"50% 12%"},
+    {id:"vitrina", cat:"adornos", nombre:"Santas y duendes de colección", texto:"Figuras finas para la repisa, la mesa o la vitrina de la casa.", img:"img/vitrina.jpg", pos:"50% 38%"},
+    {id:"bolsas", cat:"regalo", nombre:"Bolsas de regalo", texto:"Bolsas navideñas de varios tamaños y diseños para entregar tus regalos.", img:"img/bolsas.jpg", pos:"50% 30%"}
+  ];
+  const porId = Object.fromEntries(PIEZAS.map(p => [p.id, p]));
+
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const sinMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // estado
+  let lista = {};
+  let filtro = "todo";
+  let ultimoFoco = null;
+  let respaldoDeshacer = null;
+  let timerDeshacer = null;
+
+  try { lista = JSON.parse(localStorage.getItem("cdf-lista") || "{}") || {}; } catch(e) { lista = {}; }
+  for (const k of Object.keys(lista)) if (!porId[k] || !(lista[k] > 0)) delete lista[k];
+
+  const leerFiltroURL = () => {
+    try {
+      const c = new URLSearchParams(location.search).get("cat");
+      if (CATS.some(x => x.id === c)) return c;
+    } catch(e) {}
+    return null;
+  };
+  filtro = leerFiltroURL() || (() => {
+    try { const f = localStorage.getItem("cdf-filtro"); if (CATS.some(c => c.id === f)) return f; } catch(e) {}
+    return "todo";
+  })();
+
+  const guardar = () => { try { localStorage.setItem("cdf-lista", JSON.stringify(lista)); } catch(e) {} };
+  const total = () => Object.values(lista).reduce((a,b) => a+b, 0);
+  const piezas = n => n === 1 ? "1 pieza" : n + " piezas";
+  const visibles = () => PIEZAS.filter(p => filtro === "todo" || p.cat === filtro);
+
+  // filtros + sincronización URL
+  const filtrosEl = $("[data-filtros]");
+  function pintarFiltros(){
+    filtrosEl.innerHTML = CATS.map(c => {
+      const n = c.id === "todo" ? PIEZAS.length : PIEZAS.filter(p => p.cat === c.id).length;
+      return `<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${c.id===filtro}">${esc(c.nombre)}<span class="n">${n}</span></button>`;
+    }).join("");
+  }
+  function seleccionarFiltro(cat, actualizarURL = true){
+    if (!CATS.some(c => c.id === cat)) cat = "todo";
+    filtro = cat;
+    try { localStorage.setItem("cdf-filtro", filtro); } catch(e) {}
+    $$("[data-cat]", filtrosEl).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.cat === filtro)));
+    if (actualizarURL) {
+      try {
+        const u = new URL(location.href);
+        if (filtro === "todo") u.searchParams.delete("cat"); else u.searchParams.set("cat", filtro);
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch(e) {}
+    }
+    pintarRejilla();
+  }
+  filtrosEl.addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    seleccionarFiltro(b.dataset.cat);
+  });
+  window.addEventListener("popstate", () => {
+    seleccionarFiltro(leerFiltroURL() || "todo", false);
+  });
+
+  const controlHTML = (p) => {
+    const n = lista[p.id] || 0;
+    if (!n) return `<button class="agregar-btn" type="button" data-mas="${p.id}">Agregar a mi lista</button>`;
+    return `<div class="paso" role="group" aria-label="Piezas de ${esc(p.nombre)}"><button type="button" data-menos="${p.id}" aria-label="Quitar una">−</button><output aria-live="polite">${n} en tu lista</output><button type="button" data-mas="${p.id}" aria-label="Agregar una">+</button></div>`;
+  };
+
+  const rejilla = $("[data-rejilla]");
+  function pintarRejilla(){
+    rejilla.innerHTML = visibles().map(p => `
+      <article class="pieza" data-pieza="${p.id}">
+        <button class="foto" type="button" data-ver="${p.id}" aria-label="Ver en grande: ${esc(p.nombre)}"><img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy" width="720" height="900"${p.pos ? ` style="object-position:${p.pos}"` : ""}></button>
+        <h3>${esc(p.nombre)}</h3>
+        <p>${esc(p.texto)}</p>
+        <div class="agregar">${controlHTML(p)}</div>
+      </article>`).join("");
+  }
+  function pintarControl(id){
+    const p = porId[id]; if (!p) return;
+    const caja = rejilla.querySelector(`[data-pieza="${id}"] .agregar`);
+    if (caja) caja.innerHTML = controlHTML(p);
+    if (visor.open && visor.dataset.id === id) $("[data-v-agregar]").innerHTML = controlHTML(p);
+  }
+  function pintarTodosControles(){
+    PIEZAS.forEach(p => pintarControl(p.id));
+  }
+
+  // deshacer en hoja
+  const deshacerEl = $("[data-deshacer]");
+  const deshacerTxt = $("[data-deshacer-texto]");
+  function mostrarDeshacer(texto, estadoPrevio){
+    respaldoDeshacer = estadoPrevio;
+    deshacerTxt.textContent = texto;
+    deshacerEl.hidden = false;
+    clearTimeout(timerDeshacer);
+    timerDeshacer = setTimeout(() => { deshacerEl.hidden = true; respaldoDeshacer = null; }, 7000);
+  }
+  function ocultarDeshacer(){
+    clearTimeout(timerDeshacer);
+    deshacerEl.hidden = true;
+    respaldoDeshacer = null;
+  }
+  $("[data-deshacer-btn]").addEventListener("click", () => {
+    if (!respaldoDeshacer) return;
+    lista = { ...respaldoDeshacer };
+    ocultarDeshacer();
+    guardar(); pintarTodosControles(); pintarCuenta(true); pintarLista();
+  });
+
+  function cambiar(id, d, foco){
+    const prev = total();
+    const n = Math.max(0, (lista[id] || 0) + d);
+    if (n) lista[id] = n; else delete lista[id];
+    ocultarDeshacer();
+    guardar(); pintarControl(id); pintarCuenta(total() > prev); if (hoja.open) pintarLista();
+    if (foco) {
+      const scope = foco.closest("dialog") || rejilla.querySelector(`[data-pieza="${id}"]`);
+      const sel = n ? (d > 0 ? `[data-mas="${id}"]` : `[data-menos="${id}"]`) : `[data-mas="${id}"]`;
+      const el = scope && scope.querySelector(sel); if (el) el.focus();
+    }
+  }
+
+  // cuenta
+  const flotante = $("[data-flotante]");
+  function pintarCuenta(animar = false){
+    const n = total();
+    $$("[data-cuenta]").forEach(el => {
+      el.textContent = n;
+      el.toggleAttribute("data-cero", !n);
+      if (animar && !sinMovimiento()) {
+        el.classList.remove("salto");
+        void el.offsetWidth;
+        el.classList.add("salto");
+      }
+    });
+    flotante.classList.toggle("activa", n > 0);
+    document.body.classList.toggle("con-lista", n > 0);
+    $("[data-flotante-texto]").textContent = "Mi lista: " + piezas(n);
+  }
+
+  // hoja de la lista
+  const hoja = $("[data-hoja]");
+  const form = $("[data-form]");
+  const vaciarBtn = $("[data-vaciar]");
+
+  // restaurar borrador de formulario
+  try {
+    const datos = JSON.parse(localStorage.getItem("cdf-datos") || "{}");
+    if (datos.nombre) form.nombre.value = datos.nombre;
+    if (datos.nota) form.nota.value = datos.nota;
+    if (datos.entrega) {
+      const r = form.querySelector(`input[name=entrega][value="${CSS.escape(datos.entrega)}"]`);
+      if (r) r.checked = true;
+    }
+  } catch(e) {}
+  const guardarDatos = () => {
+    try {
+      const entrega = (form.querySelector("input[name=entrega]:checked") || {}).value || "";
+      localStorage.setItem("cdf-datos", JSON.stringify({
+        nombre: form.nombre.value,
+        nota: form.nota.value,
+        entrega
+      }));
+    } catch(e) {}
+  };
+
+  function mensaje(){
+    const nombre = form.nombre.value.trim();
+    const entrega = (form.querySelector("input[name=entrega]:checked") || {}).value || "";
+    const nota = form.nota.value.trim();
+    const lineas = Object.entries(lista).map(([id,n]) => `• ${porId[id].nombre}: ${piezas(n)}`);
+    return [
+      `Hola, Magic Christmas. ${nombre ? "Soy " + nombre + ". " : ""}Vi su catálogo en la página y quiero apartar:`,
+      ...lineas,
+      "",
+      "Entrega: " + entrega.charAt(0).toLowerCase() + entrega.slice(1),
+      ...(nota ? ["Nota: " + nota] : []),
+      "¿Me pueden decir los precios y si hay en existencia? Gracias."
+    ].join("\n");
+  }
+  function pintarLista(){
+    const ids = Object.keys(lista);
+    $("[data-renglones]").innerHTML = ids.map(id => {
+      const p = porId[id];
+      return `<li class="renglon"><img src="${p.img}" alt=""${p.pos ? ` style="object-position:${p.pos}"` : ""}><div><b>${esc(p.nombre)}</b><button class="quitar" type="button" data-quitar="${id}">Quitar</button></div><div class="paso" role="group" aria-label="Piezas de ${esc(p.nombre)}"><button type="button" data-menos="${id}" aria-label="Quitar una">−</button><output>${lista[id]}</output><button type="button" data-mas="${id}" aria-label="Agregar una">+</button></div></li>`;
+    }).join("");
+    const vacia = ids.length === 0;
+    $("[data-vacia]").hidden = !vacia;
+    form.hidden = vacia;
+    vaciarBtn.hidden = ids.length < 2;
+    $("[data-enviar]").disabled = vacia;
+    $("[data-ayuda]").textContent = vacia
+      ? "Agrega al menos una pieza para enviar tu lista."
+      : "Se abre WhatsApp con tu lista ya escrita. Te contestamos con precios y existencias.";
+    if (vacia) $("[data-muestra]").hidden = true;
+    else if (!$("[data-muestra]").hidden) $("[data-mensaje]").textContent = mensaje();
+  }
+  function abrirLista(origen){
+    ultimoFoco = origen || document.activeElement;
+    pintarLista();
+    hoja.showModal();
+  }
+  vaciarBtn.addEventListener("click", () => {
+    const copia = { ...lista };
+    lista = {};
+    guardar(); pintarTodosControles(); pintarCuenta(); pintarLista();
+    mostrarDeshacer("Se vació tu lista.", copia);
+  });
+  form.addEventListener("input", () => {
+    guardarDatos();
+    if (!$("[data-muestra]").hidden) $("[data-mensaje]").textContent = mensaje();
+  });
+  form.addEventListener("change", () => {
+    guardarDatos();
+    if (!$("[data-muestra]").hidden) $("[data-mensaje]").textContent = mensaje();
+  });
+  form.addEventListener("submit", e => e.preventDefault());
+  hoja.addEventListener("click", e => { if (e.target === hoja) hoja.close(); });
+  hoja.addEventListener("close", () => {
+    ocultarDeshacer();
+    if (ultimoFoco && ultimoFoco.isConnected) ultimoFoco.focus();
+  });
+
+  const enviar = $("[data-enviar]");
+  enviar.addEventListener("click", () => {
+    if (!total()) return;
+    const texto = mensaje();
+    if (WHATSAPP) {
+      const a = document.createElement("a");
+      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+      a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+      return;
+    }
+    const m = $("[data-muestra]");
+    m.hidden = false;
+    $("[data-mensaje]").textContent = texto;
+    m.scrollIntoView({block:"nearest", behavior: sinMovimiento() ? "auto" : "smooth"});
+  });
+  $("[data-copiar]").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    const texto = $("[data-mensaje]").textContent;
+    try { await navigator.clipboard.writeText(texto); b.textContent = "Mensaje copiado"; }
+    catch(err) {
+      const r = document.createRange();
+      r.selectNodeContents($("[data-mensaje]"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = "Selecciona y copia el texto";
+    }
+    setTimeout(() => { b.textContent = "Copiar mensaje"; }, 2200);
+  });
+
+  // visor de foto con navegación anterior/siguiente
+  const visor = $("[data-visor]");
+  const visorImg = $("[data-v-img]");
+  function pintarVisor(id){
+    const list = visibles();
+    const idx = Math.max(0, list.findIndex(x => x.id === id));
+    const p = list[idx] || porId[id];
+    if (!p) return;
+    visor.dataset.id = p.id;
+    visorImg.src = p.img;
+    visorImg.alt = p.nombre;
+    visorImg.style.objectPosition = p.pos || "50% 50%";
+    $("[data-v-meta]").textContent = `${catNombre[p.cat] || ""} · ${idx + 1} de ${list.length}`;
+    $("[data-v-titulo]").textContent = p.nombre;
+    $("[data-v-texto]").textContent = p.texto;
+    $("[data-v-agregar]").innerHTML = controlHTML(p);
+    const unico = list.length <= 1;
+    $("[data-v-prev]").hidden = unico;
+    $("[data-v-next]").hidden = unico;
+  }
+  function abrirVisor(id, origen){
+    ultimoFoco = origen || document.activeElement;
+    pintarVisor(id);
+    if (!visor.open) visor.showModal();
+  }
+  function moverVisor(dir){
+    const list = visibles();
+    if (list.length <= 1) return;
+    const i = list.findIndex(x => x.id === visor.dataset.id);
+    const next = list[(i + dir + list.length) % list.length];
+    pintarVisor(next.id);
+  }
+  $("[data-v-prev]").addEventListener("click", () => moverVisor(-1));
+  $("[data-v-next]").addEventListener("click", () => moverVisor(1));
+  visor.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); moverVisor(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); moverVisor(1); }
+  });
+  visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
+  visor.addEventListener("close", () => {
+    if (ultimoFoco && ultimoFoco.isConnected) ultimoFoco.focus();
+  });
+
+  // delegación global de clics
+  document.addEventListener("click", e => {
+    const mas = e.target.closest("[data-mas]"); if (mas) return cambiar(mas.dataset.mas, 1, mas);
+    const menos = e.target.closest("[data-menos]"); if (menos) return cambiar(menos.dataset.menos, -1, menos);
+    const quitar = e.target.closest("[data-quitar]");
+    if (quitar) {
+      const id = quitar.dataset.quitar;
+      const copia = { ...lista };
+      const nombre = porId[id] ? porId[id].nombre : "la pieza";
+      delete lista[id];
+      guardar(); pintarControl(id); pintarCuenta(); pintarLista();
+      mostrarDeshacer(`Se quitó «${nombre}».`, copia);
+      return;
+    }
+    const ver = e.target.closest("[data-ver]"); if (ver) return abrirVisor(ver.dataset.ver, ver);
+    const abrir = e.target.closest("[data-abrir-lista]"); if (abrir) return abrirLista(abrir);
+    const c = e.target.closest("[data-cerrar]"); if (c) return c.closest("dialog").close();
+  });
+
+  // control pausa/reproducir del video de portada
+  const vidAparador = $("[data-aparador]");
+  const btnPausa = $("[data-pausa-aparador]");
+  function actualizarPausa(){
+    const pausado = vidAparador.paused;
+    btnPausa.setAttribute("aria-pressed", String(pausado));
+    btnPausa.setAttribute("aria-label", pausado ? "Reproducir video del aparador" : "Pausar video del aparador");
+    btnPausa.querySelector("use").setAttribute("href", pausado ? "#ic-play" : "#ic-pausa");
+  }
+  btnPausa.addEventListener("click", () => {
+    if (vidAparador.paused) { const p = vidAparador.play(); if (p && p.catch) p.catch(() => {}); }
+    else vidAparador.pause();
+  });
+  vidAparador.addEventListener("play", actualizarPausa);
+  vidAparador.addEventListener("pause", actualizarPausa);
+  if (sinMovimiento()) { vidAparador.removeAttribute("autoplay"); vidAparador.pause(); }
+  actualizarPausa();
+
+  // ruta desde la plaza
+  const ruta = $("[data-ruta]");
+  const tramos = $$("[data-tramos] .tramo");
+  const marcas = tramos.map(b => parseFloat(b.dataset.t));
+  tramos.forEach(b => b.addEventListener("click", () => {
+    const destino = parseFloat(b.dataset.t);
+    const yaActivo = b.getAttribute("aria-current") === "step" && !ruta.paused && Math.abs(ruta.currentTime - destino) < 4;
+    if (yaActivo) {
+      ruta.pause();
+      return;
+    }
+    ruta.currentTime = destino;
+    const p = ruta.play(); if (p && p.catch) p.catch(() => {});
+    const rect = ruta.getBoundingClientRect();
+    if (rect.top < 72 || rect.bottom > window.innerHeight) {
+      ruta.scrollIntoView({block:"center", behavior: sinMovimiento() ? "auto" : "smooth"});
+    }
+  }));
+  function marcarTramo(){
+    let i = 0; marcas.forEach((t, k) => { if (ruta.currentTime + .05 >= t) i = k; });
+    tramos.forEach((b, k) => b.toggleAttribute("aria-current", false));
+    tramos[i].setAttribute("aria-current", "step");
+  }
+  ruta.addEventListener("timeupdate", marcarTramo);
+  ruta.addEventListener("seeked", marcarTramo);
+  marcarTramo();
+
+  pintarFiltros();
+  pintarRejilla();
+  pintarCuenta();
+})();
+</script>
+</body>
+</html>
